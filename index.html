@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PluviStudio — Ujang dan Segel Emas Majapahit</title>
+<meta name="description" content="Rumah resmi @pluvistudio. Maraton serial animasi pendek Ujang dan Segel Emas Majapahit urut dari Episode 1, kenalan dengan karakternya, dan sambut finale Musim 1.">
+<meta property="og:title" content="PluviStudio — Ujang dan Segel Emas Majapahit">
+<meta property="og:description" content="12 episode. Satu Segel Emas. Satu dalang di balik semuanya. Maraton urut dari Episode 1.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ytimg.com/vi/1Xc2pc7C17Q/hqdefault.jpg">
+<meta name="theme-color" content="#160b06">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23d9a441'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%237a1f1f' stroke-width='6'/%3E%3Cpath d='M50 28 L66 50 L50 72 L34 50 Z' fill='%237a1f1f'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#160b06; --bg2:#211007; --panel:#2a1609; --panel2:#341c0d;
+    --gold:#d9a441; --gold2:#f2c96b; --cream:#f7ead2; --muted:#cdb493;
+    --red:#8e2323; --red2:#b3342c; --line:rgba(217,164,65,.28);
+    --radius:20px; --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%,rgba(179,52,44,.35),transparent 60%),
+      radial-gradient(800px 480px at -10% 20%,rgba(217,164,65,.18),transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));
+    color:var(--cream);line-height:1.6;min-height:100vh;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;
+    background-image:radial-gradient(circle at 12px 12px,var(--gold) 2px,transparent 2.5px),
+                     radial-gradient(circle at 36px 36px,var(--gold) 2px,transparent 2.5px);
+    background-size:48px 48px;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1160px,92%);margin:0 auto;position:relative}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);
+    background:rgba(22,11,6,.82);border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;gap:28px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.4px;font-size:1.15rem}
+  .seal{width:40px;height:40px;flex:none}
+  .brand small{display:block;font-size:.68rem;font-weight:600;color:var(--gold2);letter-spacing:2.5px;text-transform:uppercase}
+  nav.links{display:flex;gap:24px;margin-left:auto;font-weight:600;color:var(--muted)}
+  nav.links a:hover{color:var(--gold2)}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;border:1px solid transparent;cursor:pointer;
+    padding:12px 22px;border-radius:999px;font-weight:800;font-size:.98rem;
+    transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#2a1609;box-shadow:0 10px 26px rgba(217,164,65,.35)}
+  .btn-ghost{background:rgba(247,234,210,.06);border-color:var(--line);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .btn-red{background:linear-gradient(135deg,var(--red2),var(--red));color:#fff;box-shadow:0 10px 26px rgba(179,52,44,.35)}
+  .btn-sm{padding:9px 18px;font-size:.9rem}
+  @media(max-width:760px){nav.links{display:none}.nav .btn{margin-left:auto}}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:72px 0 56px}
+  .badge{
+    display:inline-flex;gap:8px;align-items:center;padding:7px 16px;border:1px solid var(--line);
+    border-radius:999px;color:var(--gold2);font-weight:700;font-size:.85rem;letter-spacing:.6px;
+    background:rgba(217,164,65,.08);text-transform:uppercase;
+  }
+  h1{
+    font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.5rem,6vw,4.4rem);
+    line-height:1.08;margin:22px 0 18px;font-weight:800;
+  }
+  h1 .gold{color:var(--gold2)}
+  .hero p.lead{font-size:1.13rem;color:var(--muted);max-width:34rem}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:32px 0 38px}
+  .stats{display:flex;gap:36px;flex-wrap:wrap}
+  .stat b{display:block;font-size:1.7rem;color:var(--gold2);font-family:Georgia,serif}
+  .stat span{font-size:.85rem;color:var(--muted);letter-spacing:.4px}
+  .phone{
+    justify-self:center;width:min(320px,82vw);aspect-ratio:9/16;border-radius:38px;padding:12px;
+    background:linear-gradient(160deg,#3a2110,#1d0f06);border:1px solid var(--line);box-shadow:var(--shadow);
+    transform:rotate(2.5deg);
+  }
+  .phone button{all:unset;cursor:pointer;display:block;width:100%;height:100%;position:relative;border-radius:28px;overflow:hidden}
+  .phone img{width:100%;height:100%;object-fit:cover}
+  .phone .play{
+    position:absolute;inset:0;display:grid;place-items:center;
+    background:linear-gradient(180deg,transparent 45%,rgba(10,4,2,.78));
+  }
+  .play-ring{
+    width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+    background:rgba(179,52,44,.94);color:#fff;font-size:1.7rem;padding-left:6px;
+    box-shadow:0 14px 34px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.35);
+  }
+  .phone .cap{position:absolute;left:18px;right:18px;bottom:20px;text-align:left;color:#fff;font-weight:800;font-size:1.02rem;line-height:1.35}
+  .phone .cap small{display:block;color:var(--gold2);letter-spacing:2px;font-size:.68rem;text-transform:uppercase;margin-bottom:5px}
+  @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:48px}.phone{transform:none}}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0}
+  .sec-head{max-width:44rem;margin-bottom:34px}
+  .kicker{color:var(--gold2);font-weight:800;letter-spacing:3px;text-transform:uppercase;font-size:.78rem}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15;margin:10px 0 12px}
+  .sec-head p{color:var(--muted)}
+
+  /* finale */
+  .finale{
+    border:1px solid var(--line);border-radius:28px;padding:40px;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,rgba(142,35,35,.55),rgba(42,22,9,.9) 55%),var(--panel);
+    box-shadow:var(--shadow);
+  }
+  .finale::after{
+    content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border-radius:50%;
+    background:radial-gradient(circle,rgba(242,201,107,.4),transparent 65%);
+  }
+  .finale h2{margin-top:6px}
+  .finale p{color:#ecd9b8;max-width:36rem;position:relative;z-index:1}
+  .count{display:flex;gap:14px;margin:28px 0 8px;flex-wrap:wrap;position:relative;z-index:1}
+  .count div{
+    min-width:86px;text-align:center;padding:14px 10px;border-radius:16px;
+    background:rgba(10,4,2,.45);border:1px solid var(--line);
+  }
+  .count b{display:block;font-size:2rem;font-family:Georgia,serif;color:var(--gold2);line-height:1.1}
+  .count span{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  .finale .when{font-weight:700;color:var(--gold2);position:relative;z-index:1}
+
+  /* progress */
+  .progress-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+  .bar{flex:1;min-width:200px;height:12px;border-radius:999px;background:rgba(247,234,210,.12);overflow:hidden;border:1px solid var(--line)}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:999px;transition:width .5s ease}
+  .progress-row .label{font-weight:700;color:var(--muted)}
+  .progress-row button{background:none;border:none;color:var(--gold2);font-weight:700;cursor:pointer;font-size:.92rem}
+  .progress-row button:hover{text-decoration:underline}
+
+  /* episodes */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;text-align:left;cursor:pointer;color:inherit;
+    font:inherit;padding:0;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:var(--shadow)}
+  .thumb{position:relative;aspect-ratio:9/12;overflow:hidden;background:#0d0502}
+  .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+  .card:hover .thumb img{transform:scale(1.05)}
+  .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,4,2,.72))}
+  .ep-no{
+    position:absolute;top:14px;left:14px;z-index:2;padding:5px 13px;border-radius:999px;
+    background:rgba(10,4,2,.72);border:1px solid var(--line);color:var(--gold2);
+    font-weight:800;font-size:.8rem;letter-spacing:1.5px;text-transform:uppercase;
+  }
+  .watched-tag{
+    position:absolute;top:14px;right:14px;z-index:2;padding:5px 12px;border-radius:999px;
+    background:var(--gold);color:#2a1609;font-weight:800;font-size:.78rem;display:none;
+  }
+  .card.done .watched-tag{display:block}
+  .card.done .thumb img{filter:saturate(.55) brightness(.82)}
+  .thumb .play-ring{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:60px;height:60px;font-size:1.3rem;opacity:0;transition:opacity .18s ease}
+  .card:hover .thumb .play-ring{opacity:1}
+  .card-body{padding:18px 20px 22px}
+  .card-body h3{font-size:1.04rem;line-height:1.45;min-height:3.1em}
+  .card-body .meta{margin-top:10px;color:var(--gold2);font-weight:700;font-size:.88rem}
+
+  /* characters */
+  .chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+  .char{
+    display:flex;gap:18px;padding:24px;border-radius:var(--radius);
+    background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
+  }
+  .medal{
+    flex:none;width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+    font-family:Georgia,serif;font-size:1.55rem;font-weight:800;color:#fff;
+    border:2px solid rgba(247,234,210,.35);box-shadow:inset 0 -8px 16px rgba(0,0,0,.35);
+  }
+  .char h3{font-size:1.15rem}
+  .char .role{color:var(--gold2);font-weight:700;font-size:.85rem;letter-spacing:.6px;text-transform:uppercase;margin:2px 0 8px}
+  .char p{color:var(--muted);font-size:.96rem}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .about p b{color:var(--cream)}
+  .panel{
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+  }
+  .panel h3{margin-bottom:16px;font-family:Georgia,serif;font-size:1.3rem}
+  .panel li{list-style:none;padding:11px 0;border-bottom:1px dashed var(--line);color:var(--muted)}
+  .panel li:last-child{border-bottom:none}
+  .panel li b{color:var(--gold2)}
+  .socials{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  @media(max-width:900px){.about{grid-template-columns:1fr}}
+
+  footer{border-top:1px solid var(--line);padding:38px 0 48px;color:var(--muted);font-size:.94rem}
+  .foot{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  footer a{color:var(--gold2);font-weight:700}
+
+  /* player modal */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:18px;
+    background:rgba(8,3,1,.88);backdrop-filter:blur(8px);
+  }
+  .modal.open{display:grid}
+  .player-box{width:min(430px,94vw);max-height:94vh;overflow:auto}
+  .player-frame{aspect-ratio:9/16;max-height:72vh;margin:0 auto;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:var(--shadow)}
+  .player-frame iframe{width:100%;height:100%;border:0;display:block}
+  .player-title{font-weight:800;font-size:1.08rem;margin:18px 4px 4px;line-height:1.4}
+  .player-sub{color:var(--muted);margin:0 4px;font-size:.92rem}
+  .player-nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .player-nav .btn{flex:1;justify-content:center}
+  .close-x{
+    position:absolute;top:18px;right:22px;width:46px;height:46px;border-radius:50%;
+    border:1px solid var(--line);background:rgba(247,234,210,.08);color:var(--cream);
+    font-size:1.25rem;cursor:pointer;
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#atas" aria-label="PluviStudio">
+      <svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#d9a441"/><circle cx="50" cy="50" r="34" fill="none" stroke="#7a1f1f" stroke-width="6"/><path d="M50 28 L66 50 L50 72 L34 50 Z" fill="#7a1f1f"/></svg>
+      <span>PluviStudio<small>Animasi Pendek Indonesia</small></span>
+    </a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="#episode">Episode</a>
+      <a href="#karakter">Karakter</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <a class="btn btn-red btn-sm" href="https://www.youtube.com/@pluvistudio?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
+  </div>
+</header>
+
+<main id="atas" class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <span class="badge">Serial Animasi · Musim 1 · 12 Episode</span>
+      <h1>Ujang dan <span class="gold">Segel Emas</span> Majapahit</h1>
+      <p class="lead">Ujang, rakyat biasa yang selalu sial, ditugaskan Raja menjaga pusaka-pusaka sakti istana. Tanpa ia sadari, ada dalang di balik semua kekacauan itu — seseorang yang mengincar Segel Emas pada malam gerhana.</p>
+      <div class="hero-cta">
+        <button class="btn btn-gold" data-play="0">▶ Mulai dari Episode 1</button>
+        <a class="btn btn-ghost" href="#episode">Lihat Semua Episode</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>11</b><span>Episode tayang</span></div>
+        <div class="stat"><b>60 dtk</b><span>Per episode</span></div>
+        <div class="stat"><b>22 Des</b><span>Finale Musim 1</span></div>
+      </div>
+    </div>
+    <div class="phone">
+      <button data-play="10" aria-label="Putar Episode 11">
+        <img src="https://i.ytimg.com/vi/1Xc2pc7C17Q/oardefault.jpg" alt="Episode 11 — Dilarang Injak Bayangan Gerbang" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/1Xc2pc7C17Q/hqdefault.jpg'">
+        <span class="play"><span class="play-ring">▶</span></span>
+        <span class="cap"><small>Episode Terbaru · 11</small>Dilarang Injak Bayangan Gerbang!</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FINALE -->
+  <section aria-label="Finale Musim 1" style="padding-top:10px">
+    <div class="finale">
+      <span class="kicker">Finale Musim 1</span>
+      <h2>Malam Gerhana: Perebutan Segel Emas</h2>
+      <p>Semua petunjuk dari Episode 1 bermuara di sini. Ayam sakti, tikus sakti, api keramat, dan bayangan gerbang — siapa dalang sebenarnya, dan bisakah Ujang menang sekali lagi dengan cara paling tidak terduga?</p>
+      <div class="count" id="countdown" aria-live="polite">
+        <div><b id="cd-hari">–</b><span>Hari</span></div>
+        <div><b id="cd-jam">–</b><span>Jam</span></div>
+        <div><b id="cd-menit">–</b><span>Menit</span></div>
+        <div><b id="cd-detik">–</b><span>Detik</span></div>
+      </div>
+      <p class="when" id="finale-when">Selasa, 22 Desember 2026 · sekitar 19.00 WIB di YouTube @pluvistudio</p>
+    </div>
+  </section>
+
+  <!-- EPISODES -->
+  <section id="episode">
+    <div class="sec-head">
+      <span class="kicker">Maraton Musim 1</span>
+      <h2>Tonton Urut dari Episode 1</h2>
+      <p>Petunjuk dalangnya menyambung tiap episode, jadi urutan itu penting. Klik kartu untuk menonton langsung di sini — videonya diputar dari YouTube.</p>
+    </div>
+    <div class="progress-row">
+      <span class="label" id="progress-label">0 dari 11 episode ditonton</span>
+      <div class="bar" role="progressbar" aria-label="Kemajuan menonton" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="progress-bar"><i id="progress-fill"></i></div>
+      <button id="progress-reset" type="button">Ulangi dari awal</button>
+    </div>
+    <div class="grid" id="episode-grid"></div>
+  </section>
+
+  <!-- CHARACTERS -->
+  <section id="karakter">
+    <div class="sec-head">
+      <span class="kicker">Kenalan Dulu</span>
+      <h2>Para Penghuni Istana</h2>
+      <p>Rakyat biasa, raja yang gampang panik, dan pusaka-pusaka sakti yang tidak pernah bisa diam.</p>
+    </div>
+    <div class="chars">
+      <article class="char">
+        <div class="medal" style="background:linear-gradient(150deg,#b3342c,#6e1717)">U</div>
+        <div><h3>Ujang</h3><div class="role">Tokoh Utama</div>
+        <p>Rakyat biasa yang selalu kebagian tugas paling mustahil. Senjata andalannya bukan kesaktian — melainkan keberuntungan aneh dan terpeleset di saat yang tepat.</p></div>
+      </article>
+      <article class="char">
+        <div class="medal" style="background:linear-gradient(150deg,#d9a441,#8a5d14)">R</div>
+        <div><h3>Sang Raja</h3><div class="role">Penguasa Majapahit</div>
+        <p>Berwibawa di singgasana, panik di luar itu. Setiap ada masalah istana, nama pertama yang dipanggil selalu Ujang.</p></div>
+      </article>
+      <article class="char">
+        <div class="medal" style="background:linear-gradient(150deg,#a13d63,#5f1f38)">P</div>
+        <div><h3>Sang Putri</h3><div class="role">Putri Istana</div>
+        <p>Tenang dan jeli. Surat peringatan tanpa nama yang sampai ke tangannya membuka babak baru misteri Segel Emas.</p></div>
+      </article>
+      <article class="char">
+        <div class="medal" style="background:linear-gradient(150deg,#3c3c46,#14141a)">M</div>
+        <div><h3>Mbah Kala</h3><div class="role">Sosok Misterius</div>
+        <p>Bayangannya muncul di mana-mana, wajahnya baru terlihat sekali. Apa yang sebenarnya ia incar di malam gerhana?</p></div>
+      </article>
+      <article class="char">
+        <div class="medal" style="background:linear-gradient(150deg,#d97b29,#8a4410)">A</div>
+        <div><h3>Ayam Sakti</h3><div class="role">Pusaka Hidup</div>
+        <p>Ayam istana yang kaburnya saja sudah jadi bencana nasional. Di balik tingkahnya, ia penjaga yang setia.</p></div>
+      </article>
+      <article class="char">
+        <div class="medal" style="background:linear-gradient(150deg,#5d7a4a,#2f4525)">T</div>
+        <div><h3>Tikus Sakti</h3><div class="role">Pusaka Hidup</div>
+        <p>Kecil, cepat, dan tidak pernah kalah di lumbung. Ujang masih menyimpan dendam — dan rasa hormat.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tentang">
+    <div class="about">
+      <div>
+        <span class="kicker">Tentang</span>
+        <h2>PluviStudio</h2>
+        <p><b>PluviStudio</b> adalah studio animasi pendek Indonesia. Kami membuat serial 60 detik berlatar Majapahit: hook cepat, komedi slapstick, dan misteri yang menyambung dari episode ke episode.</p>
+        <p>Musim 1, <b>“Ujang dan Segel Emas Majapahit”</b>, berjalan 12 episode dan ditutup finale malam gerhana pada 22 Desember 2026. Setelah itu, arah Musim 2 ditentukan dari episode yang paling kalian sukai — jadi komentar kalian di YouTube benar-benar menentukan cerita berikutnya.</p>
+        <div class="socials">
+          <a class="btn btn-red" href="https://www.youtube.com/@pluvistudio?sub_confirmation=1" target="_blank" rel="noopener">▶ YouTube @pluvistudio</a>
+          <a class="btn btn-ghost" href="https://www.tiktok.com/@pluvistudio" target="_blank" rel="noopener">♪ TikTok @pluvistudio</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Jadwal &amp; Info</h3>
+        <ul>
+          <li><b>Finale Musim 1</b> — Selasa, 22 Desember 2026, sekitar 19.00 WIB</li>
+          <li><b>Format</b> — animasi portrait 60 detik, tayang di YouTube &amp; TikTok</li>
+          <li><b>Cara menonton</b> — urut dari Episode 1, petunjuknya menyambung</li>
+          <li><b>Musim 2</b> — sedang disiapkan, tunggu pengumumannya di channel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 PluviStudio — Ujang dan Segel Emas Majapahit.</span>
+    <span><a href="https://www.youtube.com/@pluvistudio" target="_blank" rel="noopener">YouTube</a> · <a href="https://www.tiktok.com/@pluvistudio" target="_blank" rel="noopener">TikTok</a></span>
+  </div>
+</footer>
+
+<!-- PLAYER -->
+<div class="modal" id="player-modal" role="dialog" aria-modal="true" aria-labelledby="player-title">
+  <button class="close-x" id="player-close" aria-label="Tutup pemutar">✕</button>
+  <div class="player-box">
+    <div class="player-frame" id="player-frame"></div>
+    <div class="player-title" id="player-title"></div>
+    <div class="player-sub" id="player-sub"></div>
+    <div class="player-nav">
+      <button class="btn btn-ghost btn-sm" id="player-prev">← Sebelumnya</button>
+      <a class="btn btn-ghost btn-sm" id="player-yt" href="#" target="_blank" rel="noopener">Buka di YouTube</a>
+      <button class="btn btn-gold btn-sm" id="player-next">Berikutnya →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const EPISODES = [
+  {n:1,  id:"CxqLJBfBgy4", title:"Disuruh Raja Antar Surat Rahasia, Endingnya Malah Disuruh Nari!"},
+  {n:2,  id:"LCBc4NNP9v0", title:"Ayam Sakti Raja Kabur, Ujang Disuruh Menangkapnya"},
+  {n:3,  id:"h8fj_NJ-vfk", title:"Dilarang Tertawa! Ujang Jaga Gerbang Candi"},
+  {n:4,  id:"m3-QwQUsmQk", title:"Panjat Pinang Paling Mustahil, Ujang Menang Karena Terpeleset!"},
+  {n:5,  id:"J9zP-QINFis", title:"Satu Tikus Sakti Bikin Ujang Kalah Terus di Lumbung"},
+  {n:6,  id:"s8P5XqbvzUY", title:"Raja Tak Bisa Bangun! Semua Cara Gagal, Cuma Bau Sambal yang Mempan"},
+  {n:7,  id:"nkzW2OmgrUM", title:"Durian untuk Putri Dilarang Dibuka, Isinya Bikin Satu Istana Panik!"},
+  {n:8,  id:"Vi2Psyzd0fg", title:"Ujang Belajar Silat Satu Hari, Menangnya Malah Karena Nari!"},
+  {n:9,  id:"smX7MnBEylQ", title:"Ujang Jaga Api Keramat Saat Badai, Wajah Dalangnya Akhirnya Terlihat!"},
+  {n:10, id:"Wzqy9Ljm6Es", title:"Utusan Asing Bawa Hadiah, Ayam Sakti Malah Bongkar Rahasianya!"},
+  {n:11, id:"1Xc2pc7C17Q", title:"Dilarang Injak Bayangan Gerbang! Ujungnya Menunjuk Segel Cadangan!"}
+];
+const STORE_KEY = "pluvi-watched-v1";
+let watched = new Set();
+try { watched = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]")); } catch(e) {}
+
+const grid = document.getElementById("episode-grid");
+EPISODES.forEach((ep, i) => {
+  const card = document.createElement("button");
+  card.className = "card";
+  card.type = "button";
+  card.dataset.index = i;
+  card.setAttribute("aria-label", "Putar Episode " + ep.n + ": " + ep.title);
+  card.innerHTML =
+    '<div class="thumb">' +
+      '<span class="ep-no">Episode ' + ep.n + '</span>' +
+      '<span class="watched-tag">✓ Ditonton</span>' +
+      '<img loading="lazy" alt="Sampul Episode ' + ep.n + '" src="https://i.ytimg.com/vi/' + ep.id + '/oardefault.jpg" ' +
+        'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + ep.id + '/hqdefault.jpg\'">' +
+      '<span class="play-ring">▶</span>' +
+    '</div>' +
+    '<div class="card-body"><h3>' + ep.title + '</h3>' +
+    '<div class="meta">▶ Tonton · 60 detik</div></div>';
+  card.addEventListener("click", () => openPlayer(i));
+  grid.appendChild(card);
+});
+
+function refreshProgress(){
+  document.querySelectorAll(".card").forEach((card, i) => {
+    card.classList.toggle("done", watched.has(EPISODES[i].n));
+  });
+  const done = EPISODES.filter(ep => watched.has(ep.n)).length;
+  document.getElementById("progress-label").textContent =
+    done === EPISODES.length
+      ? "Semua episode ditonton — siap finale!"
+      : done + " dari " + EPISODES.length + " episode ditonton";
+  document.getElementById("progress-fill").style.width = (done / EPISODES.length * 100) + "%";
+  document.getElementById("progress-bar").setAttribute("aria-valuenow", done);
+}
+document.getElementById("progress-reset").addEventListener("click", () => {
+  watched.clear();
+  try { localStorage.removeItem(STORE_KEY); } catch(e) {}
+  refreshProgress();
+});
+refreshProgress();
+
+/* ---------- player ---------- */
+const modal = document.getElementById("player-modal");
+const frame = document.getElementById("player-frame");
+let current = 0;
+
+function openPlayer(i){
+  current = Math.max(0, Math.min(EPISODES.length - 1, i));
+  const ep = EPISODES[current];
+  frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + ep.id +
+    '?autoplay=1&rel=0" title="Episode ' + ep.n + '" ' +
+    'allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+  document.getElementById("player-title").textContent = "Episode " + ep.n + " — " + ep.title;
+  document.getElementById("player-sub").textContent =
+    "Ujang dan Segel Emas Majapahit · Musim 1 · " + (current + 1) + " dari " + EPISODES.length;
+  document.getElementById("player-yt").href = "https://www.youtube.com/watch?v=" + ep.id;
+  document.getElementById("player-prev").disabled = current === 0;
+  document.getElementById("player-prev").style.opacity = current === 0 ? .4 : 1;
+  const nextBtn = document.getElementById("player-next");
+  nextBtn.textContent = current === EPISODES.length - 1 ? "Finale 22 Des →" : "Berikutnya →";
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  watched.add(ep.n);
+  try { localStorage.setItem(STORE_KEY, JSON.stringify([...watched])); } catch(e) {}
+  refreshProgress();
+}
+function closePlayer(){
+  modal.classList.remove("open");
+  frame.innerHTML = "";
+  document.body.style.overflow = "";
+}
+document.querySelectorAll("[data-play]").forEach(el =>
+  el.addEventListener("click", () => openPlayer(parseInt(el.dataset.play, 10))));
+document.getElementById("player-close").addEventListener("click", closePlayer);
+modal.addEventListener("click", e => { if (e.target === modal) closePlayer(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closePlayer(); });
+document.getElementById("player-prev").addEventListener("click", () => { if (current > 0) openPlayer(current - 1); });
+document.getElementById("player-next").addEventListener("click", () => {
+  if (current < EPISODES.length - 1) openPlayer(current + 1);
+  else { closePlayer(); document.querySelector(".finale").scrollIntoView({behavior:"smooth"}); }
+});
+
+/* ---------- countdown finale ---------- */
+const FINALE = new Date("2026-12-22T19:00:00+07:00").getTime();
+function pad(x){ return String(x).padStart(2, "0"); }
+function tick(){
+  const diff = FINALE - Date.now();
+  if (diff <= 0){
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("finale-when").textContent =
+      "Finale Musim 1 sudah tayang — cek episode terbarunya di YouTube @pluvistudio!";
+    return;
+  }
+  const s = Math.floor(diff / 1000);
+  document.getElementById("cd-hari").textContent = Math.floor(s / 86400);
+  document.getElementById("cd-jam").textContent = pad(Math.floor(s % 86400 / 3600));
+  document.getElementById("cd-menit").textContent = pad(Math.floor(s % 3600 / 60));
+  document.getElementById("cd-detik").textContent = pad(s % 60);
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
